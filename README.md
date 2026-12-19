@@ -16,4 +16,6 @@
 
 ## FirmGen
 
-![FirmGen](images/firmgen_screenshot.jpg)
+| Sensor Acquisition Flow | Task List (Synchronized Acquisition) | Task List (DS18B20 Bring-Up) |
+| :---: | :---: | :---: |
+| ![FirmGen](images/firmgen_screenshot.jpg) | ![FirmGen Task List - Synchronized Acquisition](images/firmgen_tasklist_acquisition.jpg) | ![FirmGen Task List - DS18B20 Bring-Up](images/firmgen_tasklist_ds18b20.jpg) |
