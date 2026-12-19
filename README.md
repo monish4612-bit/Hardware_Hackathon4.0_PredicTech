@@ -14,6 +14,6 @@
 ![Team Group Photo](images/team_photo.jpg)
 -->
 
-## FirmGen Task List Screenshots
+## FirmGen
 
-![FirmGen Task List](images/firmgen_screenshot.jpg)
+![FirmGen](images/firmgen_screenshot.jpg)
