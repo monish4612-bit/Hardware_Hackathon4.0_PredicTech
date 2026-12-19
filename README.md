@@ -1,5 +1,57 @@
 ﻿# Hardware_Hackathon4.0_PredicTech
 
+**PredicTech** — Predictive Maintenance of Industrial Machineries *(Hardware Hackathon 4.0 Submission)*
+
+## Problem Statement
+Unplanned downtime in industrial machinery leads to costly production halts, equipment damage, and safety hazards. **PredicTech** provides a low-cost, real-time hardware monitoring node that tracks key machine health parameters (temperature, vibration, acoustics, current draw, and RPM) to detect anomalies early and enable predictive maintenance.
+
+## Target Users
+- Manufacturing plants & factory floor maintenance teams
+- Small-to-medium industrial workshops (MSMEs)
+- CNC, motor, pump, and HVAC operators
+
+---
+
+## Hardware & Architecture
+- **Microcontroller:** Glyph ESP32-S3 Development Board (`GD004-Glyph-S3`)
+- **Sensors:** MPU-6050 (vibration/IMU), Waterproof DS18B20 (temperature on `GPIO4`), G-SENSE ICS-43434 (I2S MEMS microphone), Current Sensor, IR Sensor (RPM)
+- **Custom PCB:** Designed in KiCad ([`pcb/`](pcb/))
+- **Enclosure:** 3D-printed custom enclosure ([`cad/Final 3D Print.step`](cad/Final%203D%20Print.step))
+
+### Bill of Materials (BOM)
+| Component | Quantity | Notes / Pinout |
+|---|---|---|
+| Glyph ESP32-S3 Development Board (Wi-Fi & BLE with BMS) | 1 | Main microcontroller (`U1`) |
+| MPU-6050 Sensor | 1 | 6-axis vibration / accelerometer & gyro |
+| Waterproof DS18B20 Temperature Probe | 1 | Machine temperature monitoring (`GPIO4`) |
+| G-SENSE ICS-43434 MEMS I2S Microphone | 1 | High-precision acoustic anomaly detection |
+| Current Sensor | 1 | Motor current draw monitoring |
+| IR Sensor | 1 | RPM / proximity sensing |
+| BO Motor (Single Shaft) | 1 | Target test load (`motor1`) |
+| TB6612FNG Dual Motor Driver | 1 | Motor driver |
+| TP5100 Li-Ion Charging Module | 1 | Battery charging |
+| 18650 Li-Ion Rechargeable Cell + Single-Cell Holder | 1 | Portable power supply (`Battery1`) |
+| 2.2 kΩ & 10 kΩ Through-Hole Resistors | 1 pack each | Pull-up / biasing (`R1`, `R2`, `R3`) |
+| Male Header Pins, Jumper Wires (M-M, M-F, F-F), Hookup Wire, Cable Ties | 1 set | Interconnects & mounting |
+
+---
+
+## Build & Setup Instructions
+1. **PCB Fabrication:** Use [`pcb/GERBER.zip`](pcb/GERBER.zip) for fabrication, or open [`pcb/Hardware hackathon 4.0.kicad_pro`](pcb/Hardware%20hackathon%204.0.kicad_pro) in KiCad.
+2. **3D Enclosure:** Print [`cad/Final 3D Print.step`](cad/Final%203D%20Print.step).
+3. **Firmware:** Flash the firmware from [`firmware/`](firmware/) onto the ESP32-S3.
+4. **Power & Test:** Power the board via the 18650 cell / USB, mount the sensors on the target machinery, and monitor live readings over serial/telemetry.
+
+---
+
+## Project Deliverables
+- **CAD (`.STEP`):** [`cad/Final 3D Print.step`](cad/Final%203D%20Print.step)
+- **PCB (KiCad Source + Gerbers):** [`pcb/`](pcb/)
+- **Firmware Source Code:** [`firmware/`](firmware/)
+- **FirmGen Exported Chats:** [`firmgen/`](firmgen/)
+
+---
+
 ## Project Photos
 
 | Prototype Assembled | Fabricated PCB |
@@ -14,11 +66,30 @@
 
 ![Team Group Photo](images/team_photo.jpg)
 
+---
+
 ## FirmGen
 
 | Sensor Acquisition Flow | Task List (Synchronized Acquisition) | Task List (DS18B20 Bring-Up) |
 | :---: | :---: | :---: |
 | ![FirmGen](images/firmgen_screenshot.jpg) | ![FirmGen Task List - Synchronized Acquisition](images/firmgen_tasklist_acquisition.jpg) | ![FirmGen Task List - DS18B20 Bring-Up](images/firmgen_tasklist_ds18b20.jpg) |
 
+---
 
+## Demo Video
+- **1–2 Min Demo Video:** *[TODO: Paste YouTube / Google Drive link here]*
 
+---
+
+## Current Limitations
+- **Machine-Specific Calibration:** Thresholds for vibration (MPU-6050), acoustics (ICS-43434), and current draw need baseline calibration for each specific industrial motor or machine.
+- **Battery Life & Power:** Currently powered by a single 18650 Li-Ion cell, which is suited for prototyping/short runs; continuous 24/7 factory deployment would require an industrial DC power supply.
+- **Industrial Environment & Connectivity:** Wi-Fi/BLE range can be attenuated in heavy metal/RF-noisy factory floors, and the 3D-printed enclosure is not yet IP65-rated for dust/oil.
+
+---
+
+## Team
+- **Nambirajan K K**
+- **Olimuthu Prakash B**
+- **Subash G**
+- **Monish S**
