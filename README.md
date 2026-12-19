@@ -74,9 +74,15 @@ PCB manufacturing equipment and CNC machines experience unexpected breakdowns du
 
 ## FirmGen
 
+### Exported FirmGen Chats
+- [Chat Export 1 — Synchronized Sensor Acquisition](firmgen/chat-5aa3797a-e044-4746-9fc4-e428ceb5afb9.html)
+- [Chat Export 2 — Glyph ESP32-S3 Bring-Up & DS18B20](firmgen/chat-c9721a35-ae1a-4a0c-99f0-54be82e30a2d.html)
+
+### FirmGen Task List Screenshots
+
 | Sensor Acquisition Flow | Task List (Synchronized Acquisition) | Task List (DS18B20 Bring-Up) |
 | :---: | :---: | :---: |
-| ![FirmGen](images/firmgen_screenshot.jpg) | ![FirmGen Task List - Synchronized Acquisition](images/firmgen_tasklist_acquisition.jpg) | ![FirmGen Task List - DS18B20 Bring-Up](images/firmgen_tasklist_ds18b20.jpg) |
+| ![FirmGen](images/firmgen_screenshot.jpg) | ![FirmGen Task List - Synchronized Acquisition](firmgen/firmgen_tasklist_acquisition.jpg) | ![FirmGen Task List - DS18B20 Bring-Up](firmgen/firmgen_tasklist_ds18b20.jpg) |
 
 ---
 
