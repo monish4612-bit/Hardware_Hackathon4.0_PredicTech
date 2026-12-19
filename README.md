@@ -116,7 +116,7 @@ We trained a TinyML classification and anomaly-detection model in **Edge Impulse
 ---
 
 ## Demo Video
-- **1–2 Min Demo Video:** [Watch on Google Drive](https://drive.google.com/file/d/1k4Yt1PODlLcSyhQHA3eqbBt7N3t1y6B5/view?usp=drivesdk) | [View in Repo (`demo/demo_video.mp4`)](demo/demo_video.mp4)
+- **1–2 Min Demo Video:** [Watch on YouTube](https://youtu.be/gssenIf3rQA) | [Watch on Google Drive](https://drive.google.com/file/d/1k4Yt1PODlLcSyhQHA3eqbBt7N3t1y6B5/view?usp=drivesdk) | [View in Repo (`demo/demo_video.mp4`)](demo/demo_video.mp4)
 
 ---
 
