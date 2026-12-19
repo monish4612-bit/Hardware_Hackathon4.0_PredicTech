@@ -65,6 +65,7 @@ PCB manufacturing equipment and CNC machines experience unexpected breakdowns du
 - **Firmware Source Code:** [`firmware/`](firmware/)
 - **FirmGen Exported Chats:** [`firmgen/`](firmgen/)
 - **TinyML (Edge Impulse):** [`tinyml/`](tinyml/)
+- **Presentation:** [`docs/presentation.md`](docs/presentation.md)
 
 ---
 
