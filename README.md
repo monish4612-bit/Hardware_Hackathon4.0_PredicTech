@@ -3,7 +3,11 @@
 **PredicTech** — Predictive Maintenance of Industrial Machineries *(Hardware Hackathon 4.0 Submission)*
 
 ## Problem Statement
-Unplanned downtime in industrial machinery leads to costly production halts, equipment damage, and safety hazards. **PredicTech** provides a low-cost, real-time hardware monitoring node that tracks key machine health parameters (temperature, vibration, acoustics, current draw, and RPM) to detect anomalies early and enable predictive maintenance.
+**Track: Retrofit and Revive — 03 Predictive Maintenance for Industrial Machinery**
+
+PCB manufacturing equipment and CNC machines experience unexpected breakdowns due to motor degradation, bearing wear, mechanical misalignment, overheating, and transmission failures. Many existing machines lack built-in condition monitoring, forcing manufacturers to rely on scheduled maintenance or repairs after failure.
+
+**PredicTech** is a low-cost, retrofit predictive maintenance system that monitors vibration, temperature, electrical current, and acoustic signatures to establish normal operating behavior, identify progressive degradation, and provide early maintenance alerts without requiring significant modifications to existing machinery.
 
 ## Target Users
 - Manufacturing plants & factory floor maintenance teams
@@ -93,3 +97,4 @@ Unplanned downtime in industrial machinery leads to costly production halts, equ
 - **Olimuthu Prakash B**
 - **Subash G**
 - **Monish S**
+
