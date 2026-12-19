@@ -10,9 +10,9 @@
 | :---: | :---: |
 | ![PCB Schematic](images/pcb_schematic.jpg) | ![3D-Printed Enclosure CAD](images/cad_enclosure.jpg) |
 
-<!-- Add your team group photo to images/team_photo.jpg and uncomment below:
+### Team Group Photo
+
 ![Team Group Photo](images/team_photo.jpg)
--->
 
 ## FirmGen
 
