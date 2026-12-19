@@ -1,0 +1,50 @@
+{
+  "schema_version": "3.0.0",
+  "view": "wiring",
+  "revision": "dce739cc0f55d9dab9e7b4014afb3c2a",
+  "graph_version": 3,
+  "generated_at_ms": 1797513543155,
+  "graph": {
+    "schema_version": 1,
+    "id": "pir_glyph_blink",
+    "name": "glyph_blink topology",
+    "description": "1 node, 0 connections — valid",
+    "board_id": "esp32-s3-devkitm-1-n16r8",
+    "nodes": [
+      {
+        "id": "boot",
+        "node_type": "system_init",
+        "label": "Boot / app_main",
+        "description": "Bootstraps firmware startup and initializes core subsystems.",
+        "ports": [
+          {
+            "id": "boot_boot_out_0",
+            "name": "boot_out",
+            "direction": "output",
+            "datatype": "execution",
+            "required": true,
+            "multiplicity": "one"
+          }
+        ],
+        "properties": {
+          "target": "esp32s3"
+        },
+        "execution": {},
+        "visual": {
+          "x": 0.0,
+          "y": 0.0,
+          "layer": 0
+        }
+      }
+    ],
+    "connections": [],
+    "layout": {
+      "orientation": "",
+      "node_width": 0.0,
+      "layer_gap": 0.0,
+      "node_gap": 0.0
+    }
+  },
+  "title": "Wiring Topology",
+  "authored_by_model": false
+}

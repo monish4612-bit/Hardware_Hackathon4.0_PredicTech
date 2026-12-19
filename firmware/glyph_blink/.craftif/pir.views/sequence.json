@@ -1,0 +1,10 @@
+{
+  "schema_version": "3.0.0",
+  "view": "sequence",
+  "revision": "dce739cc0f55d9dab9e7b4014afb3c2a",
+  "graph_version": 3,
+  "generated_at_ms": 1797513543159,
+  "title": "Sequence Diagram",
+  "generation_error": "topology is empty: analysed 21 files, found 0 tasks/peripherals; check provenance.analyzed_files",
+  "authored_by_model": false
+}

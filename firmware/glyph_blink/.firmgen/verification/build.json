@@ -1,0 +1,24 @@
+{
+  "schema": "firmgen.build/1",
+  "source_fingerprint": "ff5f7e29d64742aec62c238314b6e27452367b5ed1c15183330d9f7924342dad",
+  "image": "build/glyph_blink.elf",
+  "image_sha256": "48d33276fe4d20c2afefc11595a0cf0fa4dcf3eecda17c4cc8431c8e54cfb115",
+  "platform": "espidf",
+  "configuration": "C:\\Espressif\\frameworks\\esp-idf-v5.5.7",
+  "compile_database_sha256": "c67530eaafee60365a1901a270429e45698c8ee1e88853796506617ed65c294d",
+  "metadata_hashes": {
+    "build/CMakeCache.txt": "c423e2c1f80f6d32303ea2ff9d3b4ee16ff60faf0790d0c4a3d955152c659cc4",
+    "build/CMakeFiles/3.30.2/CMakeCCompiler.cmake": "0b803159736a803faba932c949e95420d2c88cac6611073ddc7f62d214b4fab0",
+    "build/bootloader/bootloader.bin": "65a18a9f21134d7f0719fbe7fb97ca979cc636bc34ac3270c8bca9edb635544e",
+    "build/compile_commands.json": "c67530eaafee60365a1901a270429e45698c8ee1e88853796506617ed65c294d",
+    "build/flasher_args.json": "3f7b0752b5e6dc2eff95c581eee3cbf02f0b00dd591fc9b61c059cdae1c11a90",
+    "build/glyph_blink.bin": "b96b2c7eda8e91818d54a119f0341f3a2d110de99ee16203492011f96a68ed44",
+    "build/partition_table/partition-table.bin": "9eaa27b16700869a57501ee2789ad5e0ed06bfaaf73a8250f7a422cdc6873c23",
+    "build/project_description.json": "1cd7d13778691331626277c5aa5cbdae555cca3fa9423eabeb483ec0996871a5"
+  },
+  "compiler_facts": [
+    "set(CMAKE_C_COMPILER \"C:/Espressif/tools/xtensa-esp-elf/esp-14.4.0_20261030/xtensa-esp-elf/bin/xtensa-esp32s3-elf-gcc.exe\")",
+    "set(CMAKE_C_COMPILER_ID \"GNU\")",
+    "set(CMAKE_C_COMPILER_VERSION \"14.4.0\")"
+  ]
+}

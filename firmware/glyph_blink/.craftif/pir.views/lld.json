@@ -1,0 +1,15 @@
+{
+  "schema_version": "3.0.0",
+  "view": "lld",
+  "revision": "dce739cc0f55d9dab9e7b4014afb3c2a",
+  "graph_version": 3,
+  "generated_at_ms": 1797513543158,
+  "mermaid": "flowchart TD\n  subgraph Startup[\"Startup path\"]\n    invoke_app[\"Invoke application startup<br/>main/entry.c:5\"]\n    start_app[\"Log firmware started<br/>firmware/app/app.c:6-9\"]\n    emit_log[\"Write startup log<br/>firmware/app/app.c:9\"]\n  end\n  invoke_app -->|app_start API| start_app\n  start_app -->|ESP_LOGI| emit_log",
+  "title": "Low-Level Design (Firmware Workflow)",
+  "node_notes": {
+    "start_app": "This step enters app_start and prepares the startup message. firmware/app/app.c defines the function and sets its logging tag to app.",
+    "invoke_app": "This step represents ESP-IDF entering the project's app_main function. main/entry.c defines app_main and calls app_start.",
+    "emit_log": "This step emits the one evidenced runtime message, firmware started. firmware/app/app.c calls ESP_LOGI, with the logging API made available through logger.h."
+  },
+  "authored_by_model": true
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "3.0.0",
+  "view": "hld",
+  "revision": "dce739cc0f55d9dab9e7b4014afb3c2a",
+  "graph_version": 3,
+  "generated_at_ms": 1797513543157,
+  "mermaid": "flowchart TD\n  subgraph Entry[\"Entry point\"]\n    entry[\"ESP-IDF entry shim<br/>main/entry.c: app_main\"]\n  end\n  subgraph Application[\"Application\"]\n    app[\"Application startup<br/>firmware/app/app.c: app_start\"]\n  end\n  subgraph Logging[\"Logging\"]\n    log_output[\"ESP-IDF log output<br/>ESP_LOGI via logger.h\"]\n  end\n  entry -->|app_start API| app\n  app -->|ESP_LOGI with firmware started| log_output",
+  "title": "High-Level Design",
+  "node_notes": {
+    "entry": "This ESP-IDF entry shim provides the reset-hook function app_main. In main/entry.c, app_main calls app_start, connecting platform startup to the application.",
+    "log_output": "This is the destination for the application's ESP-IDF log call, not an assumed network or display sink. The call is ESP_LOGI in firmware/app/app.c, and firmware/utils/logger/logger.h re-exports esp_log.h.",
+    "app": "This application module implements app_start and emits a startup log. firmware/app/app.c uses ESP_LOGI with the message firmware started."
+  },
+  "authored_by_model": true
+}

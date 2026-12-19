@@ -1,0 +1,479 @@
+Extracted text from Predictive_Maintenance_Project_Report.pdf (application/pdf). Auto-generated sidecar for AI search — edit the source document, not this file.
+
+[page 1]
+Predictive Maintenance for a DC Motor | Project Report
+Page 1
+ PREDICTIVE MAINTENANCE
+ FOR A DC MOTOR
+ ESP32-S3 + Multi-Sensor Monitoring + Edge Impulse TinyML
+ Detailed project report, component summary, schematic interpretation, proposed pin connections,
+ machine-learning workflow and safety checks
+Project objective
+Monitor a small DC motor using vibration, temperature, sound, current and rotational-speed measurements. Learn normal
+operating behaviour, detect abnormal patterns, issue real-time warnings and stop the motor when a validated critical condition is
+detected.
+Design status: Prototype concept and schematic review. Some component models and power connections remain to be confirmed before wiring or
+PCB fabrication.
+ Prepared from the component list and uploaded circuit schematic supplied for this project.
+
+
+[page 2]
+Predictive Maintenance for a DC Motor | Project Report
+Page 2
+1. Executive Summary
+This project is a small-scale predictive-maintenance demonstrator. A Glyph ESP32-S3 development board collects multiple
+sensor signals from a BO single-shaft DC geared motor. The readings are combined into a time-based data record and
+used to train a TinyML model with Edge Impulse. During operation, the model compares incoming sensor patterns with
+patterns learned during training and identifies abnormal behaviour.
+When the model detects a warning-level deviation, the system reports it to the user. When a validated critical condition is
+detected, the controller can disable the motor driver. The system also displays a motor-condition or health score. That score
+should initially be described as a condition indicator, not as a guaranteed prediction of the exact time remaining before
+failure.
+Project outputs
+
+Live sensor readings: vibration, temperature, acoustic signal, current and RPM.
+
+TinyML anomaly classification or anomaly score on the ESP32-S3, if the trained model fits the board's memory and
+processing limits.
+
+Normal / warning / critical operating status with a real-time alert.
+
+A safe motor-stop command through the motor driver when the critical rule is met.
+
+A motor-health indicator based on measured condition features and validated thresholds.
+2. Problem Statement and Proposed Solution
+Problem: A motor may develop unusual vibration, heating, sound, current draw or speed variation before it stops working.
+Looking at only one measurement may miss a developing issue.
+Proposed solution: Use several sensors together so the controller observes different aspects of motor behaviour. Collect
+representative data, train a model, and monitor the motor continuously. A combined sensor pattern can provide a more
+useful indication of abnormal operation than a single sensor alone.
+The prototype demonstrates early abnormality detection. It does not automatically establish the physical root cause of every
+anomaly. For example, a change in vibration could have several possible causes; further inspection or additional labelled
+data is needed to identify the cause.
+3. System Architecture and Data Flow
+ Stage
+Function
+1. Motor and sensors
+The BO motor is the test object. Sensors capture vibration, casing temperature, sound, current and RPM.
+2. ESP32-S3 acquisition
+Reads digital sensor interfaces and pulse signals, samples analogue signals where applicable, timestamps and
+groups readings.
+3. Feature preparation
+Calculates useful features over short windows, such as vibration statistics, sound energy, temperature trend, current
+average and RPM.
+4. Edge Impulse model
+Uses collected examples to learn normal patterns and distinguish them from labelled abnormal/fault-like examples,
+or uses an anomaly-detection method trained on normal data.
+5. Decision logic
+Combines model output with safety limits and persistence/debounce rules to determine normal, warning or critical
+status.
+6. User interface
+Shows live readings, alerts, status and a condition/health indicator on a connected display or laptop dashboard.
+7. Motor cutoff
+On a validated critical condition, the ESP32-S3 disables the motor driver's standby/enable or PWM control.
+Suggested data path: Sensors → ESP32-S3 → windowed sensor data/features → Edge Impulse model → status logic →
+dashboard/alert + motor-driver disable.
+4. Sensors and Components
+
+
+[page 3]
+Component   Role in the project   Status / design notes
+
+Glyph ESP32-S3   Main controller; reads sensors, runs control logic and   Selected. Confirm exact board pinout, available GPIOs,
+development board   may run the deployed TinyML model; Wi-Fi can send   ADC behaviour, power input and onboard
+readings to a dashboard.   battery/charging features.
+
+MPU6050   Accelerometer/gyroscope module used to capture motor   Selected. Mount firmly to the motor frame; sensor
+vibration and movement.   orientation and sampling rate must remain consistent.
+
+DS18B20 waterproof   Measures motor casing temperature when its metal   Selected. Schematic labels it DS18B20. Verify pull-up
+probe   probe is held in good thermal contact with the casing.   resistor value and physical mounting.
+
+ICS-43434 I²S microphone   Captures motor acoustic signatures; ESP32-S3 receives   Selected. Schematic microphone connector labels
+digital audio using I²S signals.   I2S_WS, SD and SCK. Confirm module pin labels and
+voltage.
+
+IR RPM sensor   Detects a reflective mark or rotating target to estimate   Selected, model unconfirmed. Confirm whether it is a
+shaft speed from pulses.   reflective sensor, slot sensor or obstacle module; output
+polarity and voltage must be checked.
+
+INA219 current sensor   Measures DC bus voltage and current over I²C, if the   Purchase tracker says INA219; schematic instead
+actual purchased module is INA219.   shows generic CurrentSensor / CURR_OUT and
+ACS_LOOP1. Exact hardware and interface are
+unresolved.
+
+BO single-shaft DC motor   Small motor under test; its operating condition is   Selected. Verify exact motor rated voltage, rated current
+monitored.   and startup/stall current before selecting supply and
+driver.
+
+TB6612FNG driver   Controls motor direction and speed and allows the   Selected. Schematic shows a GMOD-Motor Driver
+ESP32-S3 to disable motor drive.   symbol, not an explicitly identified TB6612FNG. Verify
+pin mapping and board ratings.
+
+18650 cell   Portable energy source for the prototype, subject to a   Selected. Cell protection, holder, current capability and
+verified power architecture.   board input requirements must be confirmed.
+
+TP5100 charger   Potential charging module for the battery pack.   Selected but not yet validated. Confirm 1-cell
+configuration and board charging/BMS arrangement; do
+not connect competing charge circuits.
+
+Jumper wire sets   Temporary prototype interconnections.   Selected. Use suitable wire gauge and secure
+connectors, especially for motor power.
+
+Resistors and cable ties   Pull-ups/dividers where designed; cable ties provide   Selected. Confirm resistor values against the final
+cable management.   sensor and board requirements.
+
+Other practical items likely needed
+
+Breadboard or prototyping PCB, suitable header pins, motor/sensor mounting hardware, 18650 holder, switch, fuse or other
+appropriate protection, black and red power wire, USB cable, and suitable motor-supply regulation may be needed. These
+are not all confirmed in the purchase tracker. The final list depends on the exact board and motor specifications.
+
+Predictive Maintenance for a DC Motor | Project Report   Page 3
+
+[page 4]
+5. Uploaded Schematic: Source Image and Interpretation
+
+The image below is the schematic supplied with the request. The connection summary that follows records visible net
+labels. Where the image does not establish a complete connection or a component identity, the report marks it as
+unresolved rather than assuming a connection.
+
+Figure 1. Uploaded project schematic. Some connector symbols are generic and must be reconciled with the exact purchased modules before
+wiring.
+5.1 ESP32-S3 signal labels visible in the schematic
+
+Schematic net / board   Controller pin label   Connected purpose visible in schematic   Confidence
+label   shown
+
+IR_RPM   D10   IR sensor pulse signal.   Visible net label; confirm
+actual GPIO numbering in
+board pinout.
+
+SCK   D9   Microphone I²S clock (connector pin marked SCK).   Visible net label; verify I²S
+clock role/pin configuration.
+
+I2S_WS   D8   Microphone I²S word-select / frame clock.   Visible.
+
+SD   D7   Microphone serial data signal.   Visible.
+
+TEMP_DATA   D6   DS18B20 data line.   Visible.
+
+CURR_OUT   D1   Generic current-sensor output net.   Visible; exact sensor type
+and input conditioning
+unresolved.
+
+SDA   D0 / SDA   I²C data line, also shown at the controller's SDA label.   Visible; verify actual board
+pin alias.
+
+SCL   SCL   I²C clock line.   Visible; exact GPIO
+number not legible/explicit
+in the schematic image.
+
+D2   D2   Shown at controller and driver symbol; exact function/net is   Needs schematic/netlist
+unclear.   review.
+
+D13–D18   D13, D14, D15, D16,   Shown near motor-driver control pins in the image.   Likely driver controls; verify
+D17, D18   net mapping against full
+schematic/netlist.
+
+The labels D0, D1, D6–D10, D13–D18 are schematic board pin names. They should not automatically be treated as GPIO
+numbers until checked against the exact Glyph ESP32-S3 board pinout.
+5.2 Peripheral connector labels visible
+
+Predictive Maintenance for a DC Motor | Project Report   Page 4
+
+[page 5]
+Connector / block   Visible pin labels   Interpretation
+
+Microphone (MIKE1)   1 +3.3V; 2 GND; 3 GND; 4 I2S_WS; 5 SD;   Power and three I²S signals. Two ground pins are shown.
+6 SCK
+
+DS18B20   1 +3.3V; 2 TEMP_DATA; 3 GND   3-wire sensor connection. R1 = 2.2 kΩ is drawn between +3.3V and
+TEMP_DATA.
+
+IR sensor   1 GND; 2 IR_RPM; 3 +3.3V   Digital pulse input with 3.3V supply shown.
+
+CurrentSensor1   1 GND; 2 CURR_OUT; 3 +5V_BATT   Generic three-wire current sensor; R3 and R2 are each labelled 10 kΩ
+in a divider-like network.
+
+ACS_LOOP1   1 +5V_BATT; 2 VM_SENSE   Separate two-wire voltage/current-sense-related connector in
+schematic; exact module not identified.
+
+Battery1   1 +5V_BATT; 2 GND   Schematic names this supply +5V_BATT; do not infer direct 18650
+wiring from this label.
+
+Motor1   1 AO1; 2 AO2   Motor connects to driver output terminals AO1/AO2.
+
+J1 I/O connector   1 +5V_BATT; 2 GND; 3 SCL; 4 SDA   Power and I²C breakout shown; remaining connector pins appear
+unused.
+
+Motor-driver symbol   GND, VM, PWM_B, BIN2, BIN1, AIN1,   Generic GMOD-Motor Driver symbol; do not assume it is
+AIN2, PWM_A, VCC, GND, STB, D2   pin-compatible with TB6612FNG without checking.
+
+5.3 Important schematic-versus-purchase-list mismatches
+
+Motor driver: Purchase tracker lists TB6612FNG, but the schematic symbol is labelled “GMOD-Motor Driver” and uses
+generic labels such as PWM_A, AIN1, AO1. Confirm the actual driver board and revise the schematic to its exact pin names
+before connecting it.
+
+Current sensing: Purchase tracker lists INA219, which is normally an I²C digital monitor. The schematic instead shows
+CURR_OUT, a generic CurrentSensor connector, a resistor network, and an ACS_LOOP1 connector with VM_SENSE.
+These are not enough to confirm an INA219 wiring scheme. If using INA219, the design should explicitly show its VCC,
+GND, SDA, SCL and current-path terminals, with a correctly sized shunt/module.
+
+Temperature pull-up: The schematic shows 2.2 kΩ for the DS18B20 data pull-up. Many DS18B20 1-Wire designs use
+approximately 4.7 kΩ, but the correct value depends on voltage, cable length, bus capacitance and sensor arrangement.
+Verify the chosen value in a real test; do not silently change the schematic.
+
+Predictive Maintenance for a DC Motor | Project Report   Page 5
+
+[page 6]
+Predictive Maintenance for a DC Motor | Project Report
+Page 6
+6. Proposed Connection Plan (to be verified before wiring)
+The table below separates the connections explicitly visible in the uploaded drawing from practical checks required to
+complete the hardware. It is not a replacement for the manufacturer's pinout or a checked PCB netlist.
+Subsystem
+Schematic indication
+Implementation check
+MPU6050
+No clearly labelled MPU6050 block or explicit
+SDA/SCL branch is identifiable in the supplied
+image.
+Connect as an I²C device only after confirming the actual ESP32-S3
+SDA/SCL pins, sensor module voltage and I²C address. Add it to the
+schematic/netlist.
+INA219 (if this is the
+selected sensor)
+Not explicitly identified; current block is
+generic.
+Use I²C SDA/SCL and its documented power pins. Confirm whether it
+shares the I²C bus with MPU6050 and that addresses do not conflict.
+Route motor current through the sensor's specified current path;
+respect its current rating.
+DS18B20
+3.3V, TEMP_DATA, GND; 2.2 kΩ pull-up
+shown.
+Use a compatible 1-Wire GPIO and pull-up; confirm resistor value
+and wiring against sensor datasheet and cable length.
+ICS-43434
+3.3V, GND, I2S_WS, SD, SCK.
+Map WS, data and clock to ESP32-S3 I²S-capable GPIOs in
+firmware. Ensure the module's signal naming matches the schematic.
+IR RPM
+3.3V, GND, IR_RPM to D10.
+Confirm sensor output is 3.3V-safe. Use a stable reflective
+mark/target and count pulses over a defined interval. Confirm pulses
+per revolution.
+Current measurement
+CURR_OUT / VM_SENSE shown.
+Resolve INA219 versus analogue current-sensor design before
+assembling. Do not connect a generic analogue output to an I²C pin.
+TB6612FNG
+Generic motor-driver symbol; control lines
+appear near D13–D18; motor outputs
+AO1/AO2.
+Recreate the symbol using TB6612FNG pin names (VM, VCC, GND,
+STBY, PWMA, AIN1, AIN2, AO1, AO2). Confirm which ESP32 pins
+drive each control input.
+7. TinyML Training and Edge Impulse Workflow
+The model learns patterns from sensor data. A useful workflow is:
+1
+Define operating conditions. Record the motor, supply, mechanical mounting, sensor placement, sample rates and
+load condition. Keep the setup consistent between training and testing.
+2
+Collect normal data. Capture multiple normal runs, including start-up, steady operation and normal changes in
+speed/load that the prototype is expected to experience.
+3
+Collect representative abnormal data safely. Use safe, controlled, non-destructive conditions or clearly labelled
+simulated fault-like signals. Do not intentionally jam, overheat or damage the motor to create a dataset.
+4
+Label and organise data. Keep runs separated between training and test/validation data. Avoid putting adjacent
+samples from the same run into both sets, because that can make evaluation look better than real performance.
+5
+Build an Edge Impulse impulse. Select suitable processing blocks for sensor windows. For vibration/audio, consider
+time/frequency features; for temperature/current/RPM, include useful window statistics and trends.
+6
+Train and evaluate. Compare a normal-only anomaly-detection approach with a labelled classification approach if
+enough reliable examples exist. Inspect false alarms and missed detections, not accuracy alone.
+7
+Deploy to ESP32-S3. Export an embedded library/firmware compatible with the selected board. Confirm flash, RAM,
+sampling and inference-time requirements before claiming fully on-device operation.
+8
+Validate live. Run the trained model on fresh test runs that were not used for training. Check alert latency, repeatability
+and stability.
+Important distinction: normal-only anomaly detection learns what normal looks like and flags deviations; it does not require a
+complete set of every possible failure. Supervised fault classification requires representative labelled examples for each fault
+class. Edge Impulse supports different learning blocks; choose the one appropriate to the data and deployment constraints.
+8. Real-Time Status, Warning and Motor Cutoff
+
+
+[page 7]
+Predictive Maintenance for a DC Motor | Project Report
+Page 7
+State
+Example decision behaviour
+System response
+NORMAL
+Readings remain within learned normal pattern and safety
+limits.
+Continue motor operation; update dashboard and
+health indicator.
+WARNING
+Anomaly score or sensor trend crosses a warning threshold for
+a defined number of windows.
+Show warning, record event and continue monitoring if
+safe.
+CRITICAL
+Validated critical model output or independent safety limit
+persists.
+Disable motor driver control (for example,
+PWM/standby path appropriate to the verified driver),
+latch the fault and show critical alert.
+Use a safety rule independent of the ML model for hard limits such as over-temperature or over-current, where appropriate.
+A model can be uncertain or misclassify. The cutoff should default to motor disabled during controller reset or detected
+critical faults, where the verified hardware permits this. Test the cutoff with the motor unloaded and at low-risk conditions
+before relying on it.
+9. Motor Health Score: What It Can and Cannot Mean
+A prototype health score can summarise how closely recent measurements resemble the learned normal operating
+condition. For example, a score may be scaled from 0 to 100, where a higher value means the current window is closer to
+the baseline and a lower value indicates greater deviation. The mapping must be calibrated using validation data and
+documented clearly.
+Do not label the score as “time until failure” unless the project has suitable degradation histories and verified
+failure-time labels. A score derived from anomaly detection is a condition indicator, not a remaining-useful-life (RUL) estimate.
+To estimate “failure within a short time”, collect long-duration degradation data from multiple motors, define failure criteria, train a
+prognostic model, and validate its error on unseen motors and runs.
+Suggested dashboard wording: “Motor condition: 82/100 (prototype indicator); Status: WARNING; anomaly
+confidence/score: …; reason: vibration pattern deviated from baseline.” Avoid a specific countdown such as “fails in 2 hours”
+unless a validated RUL model supports it.
+10. Power, Driver and Electrical Safety
+
+Verify the BO motor's rated voltage and startup/stall current. Select the motor driver and power source from those
+specifications, not from the motor's appearance.
+
+Confirm the exact Glyph ESP32-S3 board battery input and whether its onboard BMS includes charging. Verify the
+TP5100 configuration and protection separately. Do not connect two charging circuits in parallel.
+
+An 18650 cell is a high-energy rechargeable cell. Use a suitable protected cell/holder and manufacturer-approved
+charging arrangement. Have an experienced adult check battery and charging connections; do not charge unattended or
+use a damaged cell.
+
+Do not apply motor supply voltage to ESP32 GPIO pins. Ensure sensor outputs are compatible with 3.3V logic, and use
+appropriate level shifting or conditioning if required.
+
+Motor supply noise can reset the controller or corrupt sensor readings. Use suitable decoupling, wiring layout and power
+separation designed for the actual driver and board. Grounds must be referenced appropriately for signal
+measurements, while high-current motor paths are kept controlled.
+
+The schematic's +5V_BATT label is a net name, not proof that a single 18650 cell directly provides a regulated 5V rail.
+Confirm the power-conversion circuit and voltage at every connector.
+11. Mechanical Mounting and Enclosure Notes
+Mount the MPU6050 rigidly to the motor support so vibration is transmitted consistently. Hold the DS18B20 probe in thermal
+contact with the motor casing using a suitable clip or temperature-rated attachment; an air gap makes it read surrounding air
+rather than the casing. Position the IR sensor so it reliably sees the rotating reflective target, with a fixed gap and protected
+wiring. Keep the microphone port exposed to sound while preventing contact with the rotating wheel. Keep the motor
+outside or mechanically separated from the electronics enclosure where practical.
+For the 3D-printed case, reserve access for USB, sensor connectors, motor leads and battery service. Use actual board and
+module measurements before finalising dimensions; generic module footprints and previously discussed BO motor
+
+
+[page 8]
+Predictive Maintenance for a DC Motor | Project Report
+Page 8
+dimensions are estimates only.
+
+
+[page 9]
+12. Purchase Tracker and Build Readiness
+
+Purchase tracker status supplied by the team: 0/22. The following are the already-selected items named in the request.
+The tracker contains 22 purchase entries overall, but only the selected component groups below were provided in the
+prompt; unlisted entries are not invented here.
+
+Already selected item   Quantity / details   Action before final build
+
+ESP32-S3 development board   Glyph ESP32-S3 board   Obtain exact board pinout and power/charging documentation.
+
+MPU6050   Breakout module   Confirm I²C pin mapping, supply and mounting orientation.
+
+DS18B20   Waterproof probe   Confirm pull-up resistor and contact mounting.
+
+ICS-43434 microphone   I²S module   Confirm breakout pinout and expose acoustic port.
+
+BO motor   Single-shaft geared DC motor   Confirm rated voltage/current, shaft and mounting dimensions.
+
+IR sensor   Model not confirmed   Confirm reflective/slot/obstacle type, output level and pulse
+behaviour.
+
+TB6612FNG driver   Motor driver module   Compare module pinout/current rating with schematic symbol.
+
+18650 cell   Single cell listed   Confirm protection, holder, discharge rating and power
+architecture.
+
+TP5100 charger   Charging module   Verify 1S/2S configuration, protection and board charging
+arrangement.
+
+INA219 current sensor   Exact module not confirmed   Resolve mismatch with generic analogue current-sensor
+schematic.
+
+Jumper wire sets   M-M, F-F, M-F sets previously listed   Use for low-current prototyping; use suitable power wire for motor
+current.
+
+Resistors and cable ties   10 kΩ, 2.2 kΩ packs and cable ties   Confirm required pull-up/divider values and power ratings from final
+listed   circuit.
+13. Verification Checklist Before Power-On
+   Exact Glyph ESP32-S3 board model and GPIO mapping verified.
+   Motor rated voltage and current checked; driver is suitable for startup/stall current.
+   TB6612FNG purchase module and schematic motor-driver symbol reconciled.
+   INA219 versus analogue current sensor decision made; schematic updated to match.
+   IR sensor model, output voltage and pulse-per-revolution setup confirmed.
+   MPU6050 and INA219 I²C connections and addresses verified.
+   DS18B20 pull-up resistor and cable wiring tested.
+   I²S microphone signal mapping tested at the selected sample rate.
+   Battery, TP5100 and onboard BMS/charging arrangement reviewed by a qualified person.
+   Critical cutoff tested safely; reset and sensor-disconnect behaviour defined.
+   Training and validation datasets kept separate; false-positive and false-negative rates reviewed.
+14. Development Plan
+
+Phase   Work   Deliverable
+
+1. Hardware bring-up   Verify board, motor driver, motor supply and each sensor individually.   Stable sensor readings and safe motor
+control.
+
+2. Data collection   Collect repeatable normal runs and safe representative   Labelled dataset with documented
+abnormal/fault-like examples.   conditions.
+
+3. TinyML model   Prepare features, train, validate and compare suitable Edge Impulse   Model with measured validation
+learning blocks.   performance.
+
+Predictive Maintenance for a DC Motor | Project Report   Page 9
+
+[page 10]
+Phase   Work   Deliverable
+
+4. Embedded   Deploy model to ESP32-S3 if compatible; implement status thresholds   On-device inference and critical stop
+integration   and cutoff.   behaviour.
+
+5. Dashboard and   Display live values, status, alerts and condition score; demonstrate   Hackathon demonstration and technical
+demo   reproducible cases.   report.
+15. Conclusion
+
+The project combines several sensing methods with an ESP32-S3 controller and an Edge Impulse TinyML workflow to
+monitor a small DC motor. The intended outcome is real-time abnormality detection, warning notification, critical motor
+shutdown and a condition indicator. The strongest next step is to resolve the schematic/purchase-list
+differences—especially the motor driver and current sensor—then verify every board pin and power rail before wiring. A
+credible “time-to-failure” estimate is a later research stage requiring degradation-history data and dedicated prognostic
+validation.
+References and technical verification sources
+
+Use the official documentation for the exact purchased modules before final wiring: Espressif ESP32-S3 technical documentation and board pinout;
+Analog Devices/Maxim DS18B20 datasheet; TDK/InvenSense MPU-6050 product documentation; TDK/InvenSense ICS-43434 datasheet; Toshiba
+TB6612FNG datasheet; Texas Instruments INA219 datasheet; Edge Impulse documentation for data acquisition, impulse design, learning blocks
+and deployment; and the exact Glyph board manufacturer's schematic/user guide. The schematic supplied by the project team is the primary
+source for the net labels transcribed in Section 5.
+
+Document note: This report is a design and planning document, not a certified wiring instruction. The schematic is partially
+ambiguous and contains generic symbols. Resolve all flagged items and have battery/power wiring checked before energising
+the prototype.
+
+Predictive Maintenance for a DC Motor | Project Report   Page 10
