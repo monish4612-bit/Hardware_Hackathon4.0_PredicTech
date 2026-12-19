@@ -98,7 +98,7 @@ PCB manufacturing equipment and CNC machines experience unexpected breakdowns du
 ---
 
 ## Demo Video
-- **1–2 Min Demo Video:** *[TODO: Paste YouTube / Google Drive link here]*
+- **1–2 Min Demo Video:** [Watch Demo Video (`demo/demo_video.mp4`)](demo/demo_video.mp4) ([Direct GitHub Link](https://github.com/monish4612-bit/Hardware_Hackathon4.0_PredicTech/blob/main/demo/demo_video.mp4))
 
 ---
 
