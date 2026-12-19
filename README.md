@@ -38,6 +38,17 @@ PCB manufacturing equipment and CNC machines experience unexpected breakdowns du
 | 2.2 kΩ & 10 kΩ Through-Hole Resistors | 1 pack each | Pull-up / biasing (`R1`, `R2`, `R3`) |
 | Male Header Pins, Jumper Wires (M-M, M-F, F-F), Hookup Wire, Cable Ties | 1 set | Interconnects & mounting |
 
+### Wiring / Pinout (`GD004-Glyph-S3`)
+| Module / Component | Module Pin | Glyph ESP32-S3 (`U1`) Pin | Net / Notes |
+|---|---|---|---|
+| **Power (`Battery1`)** | `+5V_BATT`, `GND` | `+BATT` (17), `GND` (4, 16) | 5 V / Battery supply; `+3.3V` rail on pins 2, 3 |
+| **MPU-6050 (`J1`)** | `VCC` (1), `GND` (2), `SCL` (3), `SDA` (4) | `SCL` (28), `SDA` (27) | I²C bus; powered from `+5V_BATT` & `GND` |
+| **DS18B20 (`DS18B20`)** | `VDD` (1), `DATA` (2), `GND` (3) | `D6` (24) | `TEMP_DATA` with `2.2 kΩ` pull-up (`R1`) to `+3.3V` |
+| **G-SENSE ICS-43434 (`MIKE1`)** | `VDD` (1), `GND` (2, 3), `WS` (4), `SD` (5), `SCK` (6) | `D8` (22), `D7` (23), `D9` (21) | I²S audio (`I2S_WS`, `SD`, `SCK`) at `3.3V` |
+| **Current Sensor (`CurrentSensor1`)** | `GND` (1), `OUT` (2), `VCC` (3) | `D1/BATT_MSR` (26) | `CURR_OUT` via `10 kΩ / 10 kΩ` divider (`R3`, `R2`); `ACS_LOOP1` (`+5V_BATT` → `VM_SENSE`) |
+| **IR Sensor (`IRSensor1`)** | `GND` (1), `OUT` (2), `VCC` (3) | `D10` (20) | `IR_RPM` pulse input at `3.3V` |
+| **Motor Driver (`GMOD-Motor Driver`)** | `PWMA`, `AIN2`, `AIN1`, `BIN1`, `BIN2`, `PWMB`, `STB` | `D13` (5), `D15` (7), `D14` (6), `D16` (8), `D17` (9), `D18` (10), `D2` (25) | `VCC` → `+3.3V`, `VM` → `VM_SENSE`, `AO1`/`AO2` → `motor1` |
+
 ---
 
 ## Build & Setup Instructions
