@@ -103,16 +103,17 @@ PCB manufacturing equipment and CNC machines experience unexpected breakdowns du
 
 We trained a TinyML classification and anomaly-detection model in **Edge Impulse** on **46m 9s** of collected sensor data across 4 operating states (`Healthy_3000`, `Idle_3000`, `Imbalance_3000`, `Overload_3000`), producing **7,847** training windows. The **Quantized (int8)** neural network (`66 features → Dense 20 → Dense 10 → 4 classes`, 30 training cycles, LR `0.0005`) achieved **82.3% accuracy** (`0.73` loss, **0.97 ROC AUC**, **0.90** precision, **0.82** recall, **0.80** F1), paired with a **32-cluster** anomaly detection block.
 
-- **Data Acquisition (`46m 9s`, 4 Classes)**
-  ![Edge Impulse Data Acquisition](tinyml/edge_impulse_data_acquisition.jpeg)
-- **Feature Generation (`7,847` Training Windows)**
-  ![Edge Impulse Generate Features](tinyml/edge_impulse_features.jpeg)
-- **Neural Network Training (`Quantized int8`, `82.3%` Accuracy)**
-  ![Edge Impulse Neural Network Training](tinyml/edge_impulse_nn_training.jpeg)
-- **Confusion Matrix & Evaluation Metrics (`0.97` ROC AUC)**
-  ![Edge Impulse Confusion Matrix](tinyml/edge_impulse_confusion_matrix.jpeg)
-- **Anomaly Detection Configuration (`Cluster count: 32`)**
-  ![Edge Impulse Anomaly Detection](tinyml/edge_impulse_anomaly_detection.jpeg)
+| Data Acquisition (`46m 9s`, 4 Classes) | Feature Generation (`7,847` Training Windows) |
+| :---: | :---: |
+| ![Edge Impulse Data Acquisition](tinyml/edge_impulse_data_acquisition.jpeg) | ![Edge Impulse Generate Features](tinyml/edge_impulse_features.jpeg) |
+
+| Neural Network Training (`Quantized int8`, `82.3%` Accuracy) | Confusion Matrix & Evaluation Metrics (`0.97` ROC AUC) |
+| :---: | :---: |
+| ![Edge Impulse Neural Network Training](tinyml/edge_impulse_nn_training.jpeg) | ![Edge Impulse Confusion Matrix](tinyml/edge_impulse_confusion_matrix.jpeg) |
+
+| Anomaly Detection Configuration (`Cluster count: 32`) |
+| :---: |
+| ![Edge Impulse Anomaly Detection](tinyml/edge_impulse_anomaly_detection.jpeg) |
 
 ---
 
