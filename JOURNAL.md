@@ -1,6 +1,4 @@
-﻿# PredicTech Build Journal
-
-## Entry 1 — Designed custom KiCad PCB, 3D enclosure & ESP32-S3 firmware (24.0h)
+﻿# December 21, 2026: Designed custom KiCad PCB, 3D enclosure & ESP32-S3 firmware
 
 Designed and built **PredicTech**, a low-cost retrofit predictive maintenance node for industrial machinery.
 
