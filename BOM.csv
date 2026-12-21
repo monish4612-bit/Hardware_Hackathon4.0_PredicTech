@@ -1,22 +1,24 @@
-﻿Part,Type,Qty,Unit Price,Vendor,Funding
-Glyph ESP32-S3 Development Board (Wi-Fi & BLE with BMS),Part,1,899.00,PCB Cupid,Grant
-G-SENSE ICS-43434 MEMS I2S Microphone,Part,1,499.00,PCB Cupid,Grant
-MPU-6050 6-Axis Sensor,Part,1,299.00,PCB Cupid,Grant
-Waterproof DS18B20 Temperature Probe,Part,1,249.00,PCB Cupid,Grant
-Current Sensor,Part,1,199.00,PCB Cupid,Grant
-TB6612FNG Dual Motor Driver,Part,1,199.00,PCB Cupid,Grant
-TP5100 Li-Ion Charging Module,Part,1,199.00,PCB Cupid,Grant
-18650 Lithium-Ion Rechargeable Cell,Part,1,149.00,PCB Cupid,Grant
-BO Motor (Single Shaft),Part,1,129.00,PCB Cupid,Grant
-IR Sensor,Part,1,99.00,PCB Cupid,Grant
-Single-Cell Battery Holder,Part,1,99.00,PCB Cupid,Grant
-Male-to-Female Jumper Wire (Pack of 20),Part,1,59.00,PCB Cupid,Grant
-Female-to-Female Jumper Wire (Pack of 20),Part,1,59.00,PCB Cupid,Grant
-Male-to-Male Jumper Wire Set (20 Pieces),Part,1,40.00,PCB Cupid,Grant
-Header Pins - Male,Part,1,24.00,PCB Cupid,Grant
-2.2 kOhm Through-Hole Resistor (Pack of 10),Part,1,20.00,PCB Cupid,Grant
-10 kOhm Through-Hole Resistor (Pack of 10),Part,1,20.00,PCB Cupid,Grant
-Red DC Hookup Wire (1 m),Part,1,20.00,PCB Cupid,Grant
-White Nylon Cable Tie (2.5 x 100 mm),Part,4,5.00,PCB Cupid,Grant
-Custom KiCad PCB (Hardware hackathon 4.0),PCB,5,291.40,Lion Circuits,Grant
-3D-Printed Enclosure (Final 3D Print.step),3D Print,1,300.00,Local 3D Print,Grant
+Part,Type,Quantity,Unit price (INR),Line total (INR),Link,Vendor,Funding,Notes
+Glyph ESP32-S3 Development Board (Wi-Fi & BLE with BMS),Part,1,899.00,899.00,,PCB Cupid,Already own,
+G-SENSE ICS-43434 MEMS I2S Microphone,Part,1,499.00,499.00,,PCB Cupid,Already own,
+MPU-6050 6-Axis Sensor,Part,1,299.00,299.00,,PCB Cupid,Already own,
+Waterproof DS18B20 Temperature Probe,Part,1,249.00,249.00,,PCB Cupid,Already own,
+Current Sensor,Part,1,199.00,199.00,,PCB Cupid,Already own,
+TB6612FNG Dual Motor Driver,Part,1,199.00,199.00,,PCB Cupid,Already own,
+TP5100 Li-Ion Charging Module,Part,1,199.00,199.00,,PCB Cupid,Already own,
+18650 Lithium-Ion Rechargeable Cell,Part,1,149.00,149.00,,PCB Cupid,Already own,
+BO Motor (Single Shaft),Part,1,129.00,129.00,,PCB Cupid,Already own,
+IR Sensor,Part,1,99.00,99.00,,PCB Cupid,Already own,
+Single-Cell Battery Holder,Part,1,99.00,99.00,,PCB Cupid,Already own,
+Male-to-Female Jumper Wire (Pack of 20),Part,1,59.00,59.00,,PCB Cupid,Already own,
+Female-to-Female Jumper Wire (Pack of 20),Part,1,59.00,59.00,,PCB Cupid,Already own,
+Male-to-Male Jumper Wire Set (20 Pieces),Part,1,40.00,40.00,,PCB Cupid,Already own,
+Header Pins - Male,Part,1,24.00,24.00,,PCB Cupid,Already own,
+2.2 kOhm Through-Hole Resistor (Pack of 10),Part,1,20.00,20.00,,PCB Cupid,Already own,
+10 kOhm Through-Hole Resistor (Pack of 10),Part,1,20.00,20.00,,PCB Cupid,Already own,
+Red DC Hookup Wire (1 m),Part,1,20.00,20.00,,PCB Cupid,Already own,
+White Nylon Cable Tie (2.5 x 100 mm),Part,4,5.00,20.00,,PCB Cupid,Already own,
+Custom KiCad PCB (Hardware hackathon 4.0),PCB,5,291.40,1457.00,,Lion Circuits,Already own,
+3D-Printed Enclosure (Final 3D Print.step),3D printed,1,300.00,300.00,,Local 3D Print,Already own,
+Total,,,,5038.00,,,,
+Grant total,,,,0.00,,,,
